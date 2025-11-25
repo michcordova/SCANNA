@@ -1,0 +1,54 @@
+import { Login } from './components/Login';
+import { Dashboard } from './components/Dashboard';
+import { NewDetection } from './components/NewDetection';
+import { History } from './components/History';
+import { Profile } from './components/Profile';
+import { Sidebar } from './components/Sidebar';
+import { MobileHeader } from './components/MobileHeader';
+import { Home, FileText, User } from 'lucide-react';
+import { useState } from 'react';
+
+type TabType = 'dashboard' | 'history' | 'profile';
+
+export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabType>('dashboard');
+
+  if (!isLoggedIn) {
+    return <Login onLogin={() => setIsLoggedIn(true)} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex">
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:block fixed left-0 top-0 h-full z-30">
+        <Sidebar
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onLogout={() => setIsLoggedIn(false)}
+        />
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 lg:ml-64 flex flex-col min-h-screen">
+        {/* Mobile Header */}
+        <div className="lg:hidden sticky top-0 z-20">
+          <MobileHeader
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            onLogout={() => setIsLoggedIn(false)}
+          />
+        </div>
+
+        {/* Content */}
+        <main className="flex-1 overflow-auto">
+          <div className="max-w-7xl mx-auto">
+            {activeTab === 'dashboard' && <Dashboard />}
+            {activeTab === 'history' && <History />}
+            {activeTab === 'profile' && <Profile onLogout={() => setIsLoggedIn(false)} />}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
