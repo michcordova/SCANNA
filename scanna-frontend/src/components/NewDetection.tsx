@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowLeft, Camera } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { ArrowLeft, Camera, Upload } from 'lucide-react';
 import { CameraCapture } from './CameraCapture';
 
 interface NewDetectionProps {
@@ -23,6 +23,40 @@ export function NewDetection({ onClose }: NewDetectionProps) {
     recordNumber: ''
   });
   const [detectionResult, setDetectionResult] = useState<DetectionResult | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        const imageData = event.target?.result as string;
+        
+        // TODO: Enviar imagen a la API para análisis
+        // const response = await fetch('/api/detect', {
+        //   method: 'POST',
+        //   headers: { 'Content-Type': 'application/json' },
+        //   body: JSON.stringify({ image: imageData, patient: formData })
+        // });
+        // const result = await response.json();
+        // setDetectionResult(result);
+        
+        // Simulación de resultado
+        setTimeout(() => {
+          const mockResult: DetectionResult = {
+            diagnosis: Math.random() > 0.5 ? 'Anemia detectada' : 'Sin indicios de anemia',
+            status: Math.random() > 0.5 ? 'alert' : 'normal',
+            confidence: Math.floor(Math.random() * 20 + 80),
+            attentionMapUrl: imageData,
+            explanation: 'El análisis de la imagen ha evaluado los niveles de palidez en la conjuntiva ocular y las características faciales del paciente. Los algoritmos de aprendizaje profundo han identificado patrones asociados con niveles de hemoglobina.'
+          };
+          setDetectionResult(mockResult);
+          setStep('results');
+        }, 2000);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleSaveResults = async () => {
     // TODO: Guardar resultados en API
@@ -217,14 +251,42 @@ export function NewDetection({ onClose }: NewDetectionProps) {
           />
         </div>
 
-        <button
-          onClick={() => setStep('camera')}
-          disabled={!formData.patientName || !formData.age || !formData.gender}
-          className="w-full bg-[#001F54] hover:bg-[#00152E] active:bg-[#000A1A] disabled:bg-gray-300 disabled:cursor-not-allowed disabled:shadow-none text-white rounded-2xl py-5 flex items-center justify-center gap-2 transition-all mt-8 shadow-lg"
-        >
-          <Camera className="w-5 h-5" strokeWidth={2.5} />
-          <span className="tracking-tight">Continuar a Captura</span>
-        </button>
+        <div className="pt-4">
+          <p className="text-sm text-gray-600 mb-3 ml-1">Selecciona el método de captura</p>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              onClick={() => setStep('camera')}
+              disabled={!formData.patientName || !formData.age || !formData.gender}
+              className="bg-[#001F54] hover:bg-[#00152E] active:bg-[#000A1A] disabled:bg-gray-300 disabled:cursor-not-allowed disabled:shadow-none text-white rounded-2xl py-6 flex flex-col items-center justify-center gap-2 transition-all shadow-lg"
+            >
+              <Camera className="w-6 h-6" strokeWidth={2.5} />
+              <span className="tracking-tight text-sm">Usar Cámara</span>
+            </button>
+
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={!formData.patientName || !formData.age || !formData.gender}
+              className="bg-gray-700 hover:bg-gray-800 active:bg-gray-900 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:shadow-none text-white rounded-2xl py-6 flex flex-col items-center justify-center gap-2 transition-all shadow-lg"
+            >
+              <Upload className="w-6 h-6" strokeWidth={2.5} />
+              <span className="tracking-tight text-sm">Subir Foto</span>
+            </button>
+          </div>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFileUpload}
+            className="hidden"
+          />
+        </div>
+
+        <div className="bg-blue-50 rounded-2xl p-4 border border-blue-100 mt-6">
+          <p className="text-sm text-blue-900">
+            <strong>Consejo:</strong> Asegúrate de que el rostro del paciente esté bien iluminado con luz natural difusa para obtener mejores resultados.
+          </p>
+        </div>
       </div>
     </div>
   );

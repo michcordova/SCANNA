@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Activity, CheckCircle, Users, TrendingUp, Info } from 'lucide-react';
 import { NewDetection } from './NewDetection';
+import { AgeDistributionChart } from './AgeDistributionChart';
 
 export function Dashboard() {
   const [showNewDetection, setShowNewDetection] = useState(false);
@@ -65,11 +66,16 @@ export function Dashboard() {
 
       <button
         onClick={() => setShowNewDetection(true)}
-        className="w-full lg:max-w-md bg-[#001F54] hover:bg-[#00152E] active:bg-[#000A1A] text-white rounded-[20px] py-4 lg:py-5 px-6 flex items-center justify-center gap-3 transition-all mb-4 shadow-lg"
+        className="w-full lg:max-w-md bg-[#001F54] hover:bg-[#00152E] active:bg-[#000A1A] text-white rounded-[20px] py-4 lg:py-5 px-6 flex items-center justify-center gap-3 transition-all mb-6 shadow-lg"
       >
         <Plus className="w-5 h-5 lg:w-6 lg:h-6" strokeWidth={2.5} />
         <span className="tracking-tight">Nueva Detección</span>
       </button>
+
+      {/* Age Distribution Chart */}
+      <div className="mb-8 lg:mb-10">
+        <AgeDistributionChart />
+      </div>
 
       <div className="bg-gray-100 rounded-[20px] lg:rounded-[24px] p-4 lg:p-5 border border-gray-200 mb-8 lg:mb-10 lg:max-w-2xl">
         <div className="flex gap-3">

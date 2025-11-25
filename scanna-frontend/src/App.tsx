@@ -1,21 +1,36 @@
 import { Login } from './components/Login';
+import { Register } from './components/Register';
 import { Dashboard } from './components/Dashboard';
-import { NewDetection } from './components/NewDetection';
 import { History } from './components/History';
 import { Profile } from './components/Profile';
 import { Sidebar } from './components/Sidebar';
 import { MobileHeader } from './components/MobileHeader';
-import { Home, FileText, User } from 'lucide-react';
 import { useState } from 'react';
 
 type TabType = 'dashboard' | 'history' | 'profile';
+type AuthView = 'login' | 'register';
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authView, setAuthView] = useState<AuthView>('login');
   const [activeTab, setActiveTab] = useState<TabType>('dashboard');
 
   if (!isLoggedIn) {
-    return <Login onLogin={() => setIsLoggedIn(true)} />;
+    if (authView === 'register') {
+      return (
+        <Register 
+          onRegister={() => setIsLoggedIn(true)} 
+          onBackToLogin={() => setAuthView('login')}
+        />
+      );
+    }
+    
+    return (
+      <Login 
+        onLogin={() => setIsLoggedIn(true)} 
+        onGoToRegister={() => setAuthView('register')}
+      />
+    );
   }
 
   return (

@@ -3,16 +3,15 @@ import { Eye, EyeOff } from 'lucide-react';
 
 interface LoginProps {
   onLogin: () => void;
+  onGoToRegister: () => void;
 }
 
-export function Login({ onLogin }: LoginProps) {
+export function Login({ onLogin, onGoToRegister }: LoginProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const handleLogin = async () => {
     // TODO: Conectar con API de autenticación
     // const response = await fetch('/api/auth/login', {
     //   method: 'POST',
@@ -39,7 +38,7 @@ export function Login({ onLogin }: LoginProps) {
           <p className="text-gray-500">Detección de Anemia</p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-4">
+        <div className="space-y-4">
           <div>
             <label className="block text-sm text-gray-600 mb-2 ml-1">
               Correo Electrónico
@@ -50,7 +49,6 @@ export function Login({ onLogin }: LoginProps) {
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-5 py-4 bg-gray-50 border-0 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#001F54] focus:bg-white transition-all"
               placeholder="tu@email.com"
-              required
             />
           </div>
 
@@ -65,7 +63,6 @@ export function Login({ onLogin }: LoginProps) {
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-5 py-4 bg-gray-50 border-0 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#001F54] focus:bg-white transition-all pr-12"
                 placeholder="••••••••"
-                required
               />
               <button
                 type="button"
@@ -85,17 +82,20 @@ export function Login({ onLogin }: LoginProps) {
           </button>
 
           <button
-            type="submit"
+            onClick={handleLogin}
             className="w-full bg-[#001F54] hover:bg-[#00152E] active:bg-[#000A1A] text-white rounded-2xl py-4 transition-all shadow-lg mt-6"
           >
             Iniciar Sesión
           </button>
-        </form>
+        </div>
 
         <div className="mt-8 text-center">
           <p className="text-gray-600">
             ¿No tienes cuenta?{' '}
-            <button className="text-[#001F54] hover:text-[#00152E]">
+            <button 
+              onClick={onGoToRegister}
+              className="text-[#001F54] hover:text-[#00152E]"
+            >
               Regístrate
             </button>
           </p>
